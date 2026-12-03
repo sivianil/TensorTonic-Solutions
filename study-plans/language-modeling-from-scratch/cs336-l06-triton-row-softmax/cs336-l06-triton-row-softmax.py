@@ -10,11 +10,11 @@ def row_softmax_kernel(x_ptr, out_ptr, row_stride, n_cols, BLOCK_SIZE: tl.conste
     pid = tl.program_id(0)
     offs = tl.arange(0, BLOCK_SIZE)
     mask = offs < n_cols
-    row = tl.load(x_ptr + offs + pid * row_stride, mask=mask, other=-float('inf'))
-    row_max = tl.max(row, axis=0)
-    row_exp = tl.exp(row - row_max)
-    row_sum = tl.sum(row_exp, axis=0)
-    norm_out = row_exp / row_sum
+    row_tile = tl.load(x_ptr + offs + pid * row_stride, mask=mask, other=-float("inf"))
+    row_max = tl.max(row_tile, axis=0)
+    row_exp = tl.exp(row_tile - row_max)
+    row_sum = tl.sum(row_exp)
+    norm_out = row_exp / row_sum 
     tl.store(out_ptr + offs + pid * n_cols, norm_out, mask=mask)
     
 
