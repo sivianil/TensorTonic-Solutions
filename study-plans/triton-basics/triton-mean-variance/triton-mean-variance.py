@@ -6,18 +6,18 @@ import triton.language as tl
 @triton.jit
 def mean_var_kernel(x_ptr, sum_ptr, sumsq_ptr, n, BLOCK_SIZE: tl.constexpr):
     pid = tl.program_id(axis=0)
-    offsets = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
-    mask = offsets < n
-
-    x = tl.load(x_ptr + offsets, mask=mask, other=0.0)
-    block_sum = tl.sum(x, axis=0)
-    block_sumsq = tl.sum(x * x, axis=0)
-
-    tl.atomic_add(sum_ptr, block_sum)
-    tl.atomic_add(sumsq_ptr, block_sumsq)
+    offs = pid * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
+    mask = offs < n 
+    x_ptrs = x_ptr + offs 
+    x_tile = tl.load(x_ptrs, mask=mask, other=0.0)
+    tile_sum = tl.sum(x_tile)
+    tile_sum_sq = tl.sum(x_tile * x_tile)
+    tl.atomic_add(sum_ptr, tile_sum)
+    tl.atomic_add(sumsq_ptr, tile_sum_sq)
 
 
 def solve(x: torch.Tensor, mean_out: torch.Tensor, var_out: torch.Tensor) -> None:
+    """Launch mean_var_kernel and finalize mean and variance."""
     n = x.numel()
     sum_buf = torch.zeros(1, device='cuda', dtype=torch.float32)
     sumsq_buf = torch.zeros(1, device='cuda', dtype=torch.float32)
