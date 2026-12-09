@@ -59,6 +59,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Vector Addition | Implement elementwise vector addition in Triton with contiguous program tiles and safe masking for partial tails. | https://www.tensortonic.com/problems/triton-vector-addition |
 | Vectorized Vector Add | Implement vector addition in Triton with larger per-program tiles to reduce launch overhead while masking the final tail. | https://www.tensortonic.com/problems/triton-vectorized-load |
 | Which Causal Tiles Can Be Skipped |  | https://www.tensortonic.com/projects/flash-attention/flash-causal-tile-map |
+| Quantize with a Zero Point |  | https://www.tensortonic.com/projects/quantization/quant-asymmetric-zero-point |
 | Arithmetic Intensity and the Roofline Bound |  | https://www.tensortonic.com/projects/triton-matmul/triton-roofline |
 | Map Program IDs to Output Tiles |  | https://www.tensortonic.com/projects/triton-matmul/triton-tile-order |
 
