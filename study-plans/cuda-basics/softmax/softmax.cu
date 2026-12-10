@@ -4,20 +4,21 @@
 __global__ void softmax_kernel(const float* input, float* output, int N) {
     // Write the float32 results into output; this kernel returns no value.
     int idx = blockIdx.x * blockDim.x + threadIdx.x;
-    float denominator = 0.0f;
-    float row_max = -INFINITY;
-    // Find the maximum of the input vector by reducing the full vector into one
+    float lse = 0.0f;
+    float prev_max = -INFINITY;
+    // Find the maximum of the input vector and sum of its exponentials in a single reduction pass
     for (int i = 0; i < N; i++) {
-        row_max = fmaxf(row_max, input[i]);
+        float new_max = fmaxf(prev_max, input[i]);
+        // it cancels out the previous max and substract with new_max for every element
+        lse = lse * expf(prev_max - new_max) + expf(input[i] - new_max);
+        prev_max = new_max;
     }
-    // Compute the sum of the exponentials
-    for (int i = 0; i < N; i++) {
-        denominator += expf(input[i] - row_max);
-    }
+    __syncthreads();
 
     if (idx < N) {
-        output[idx] = expf(input[idx] - row_max) / denominator;
+        output[idx] = expf(input[idx] - prev_max) / lse;
     }
+    __syncthreads();
     
 }
 
