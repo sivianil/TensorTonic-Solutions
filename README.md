@@ -86,6 +86,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | NF4: Map Weights to the Nearest Normal Level |  | https://www.tensortonic.com/projects/quantization/quant-nf4-levels |
 | Arithmetic Intensity and the Roofline Bound |  | https://www.tensortonic.com/projects/triton-matmul/triton-roofline |
 | Map Program IDs to Output Tiles |  | https://www.tensortonic.com/projects/triton-matmul/triton-tile-order |
+| Tokenization | Build a word-level Transformer tokenizer with fixed special-token IDs, sorted vocabulary entries, encoding, and decoding. | https://www.tensortonic.com/research/transformer/transformers-tokenization |
 
 View my verified ML profile: [TensorTonic profile](https://www.tensortonic.com/profile/anilkumarboddapati)
 <!-- tensortonic:end -->
