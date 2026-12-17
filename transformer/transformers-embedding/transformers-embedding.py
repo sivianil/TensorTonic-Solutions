@@ -5,11 +5,10 @@ def create_embedding_layer(vocab_size: int, d_model: int) -> nn.Embedding:
     """
     Returns an embedding layer with the requested dimensions.
     """
-    return torch.nn.Embedding(vocab_size, d_model)
+    return nn.Embedding(vocab_size, d_model)
 
 def embed_tokens(embedding: nn.Embedding, tokens: torch.Tensor, d_model: int) -> torch.Tensor:
     """
     Returns scaled token embeddings.
     """
-    scaled_tokens = embedding(tokens) * math.sqrt(d_model)
-    return scaled_tokens
+    return embedding(tokens) * math.sqrt(d_model)
