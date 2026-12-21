@@ -92,6 +92,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Vectorized Vector Add | Practice vectorized loads in Triton by adding contiguous groups of four float32 values and handling an incomplete final tile safely. | https://www.tensortonic.com/problems/triton-vectorized-load |
 | Vector Addition | Implement bounds-checked pointwise vector addition in CUDA with one thread per output element. | https://www.tensortonic.com/problems/vector-addition |
 | Vector Subtraction | Implement bounds-checked pointwise vector subtraction in CUDA with one thread per output element. | https://www.tensortonic.com/problems/vector-subtract |
+| Xavier Initialization | Scale raw weights into the Xavier uniform range using a bound derived from fan-in and fan-out. | https://www.tensortonic.com/problems/xavier-initialization |
 | Implement z-Score Standardization | Standardize NumPy features to zero mean and unit variance with explicit handling for constant columns. | https://www.tensortonic.com/problems/zscore-standardization |
 | Which Causal Tiles Can Be Skipped |  | https://www.tensortonic.com/projects/flash-attention/flash-causal-tile-map |
 | Quantize with a Zero Point |  | https://www.tensortonic.com/projects/quantization/quant-asymmetric-zero-point |
