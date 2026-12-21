@@ -6,6 +6,7 @@ def one_hot(y: list, num_classes=None) -> np.ndarray:
     """
     Returns a NumPy array with shape (N, K).
     """
-    k = -1 if num_classes is None else num_classes
-    tensor_y = torch.tensor(y, dtype=torch.int64)
-    return F.one_hot(tensor_y, num_classes=k).numpy()
+    k = max(y) + 1 if num_classes is None else num_classes
+    res = np.zeros((len(y), k), dtype=float)
+    res[np.arange(len(y)), y] = 1.0
+    return res
