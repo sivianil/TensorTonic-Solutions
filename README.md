@@ -43,6 +43,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | He Initialization | Implement He weight initialization from scratch in NumPy. See the formula, why fan-in scaling matters, and test your code in the browser. | https://www.tensortonic.com/problems/he-initialization |
 | Top-k and Top-p Sampling | Sample tokens in JAX with temperature, top-k and nucleus top-p filtering and inverse-CDF sampling from supplied uniform noise. | https://www.tensortonic.com/problems/jax-l07-top-k-top-p-sampling |
 | Greedy Decode Loop with Scan | Write a greedy decoding loop for a tiny recurrent language model in JAX with lax.scan, returning tokens and log probabilities. | https://www.tensortonic.com/problems/jax-l08-greedy-decode-scan |
+| Speculative Decoding Acceptance | Accept or reject draft tokens in speculative decoding with JAX and sample the correction token from the residual distribution. | https://www.tensortonic.com/problems/jax-l08-speculative-decoding-acceptance |
 | L1 Normalization | Implement CUDA L1 vector normalization by reducing absolute values and dividing each element by the resulting norm. | https://www.tensortonic.com/problems/l1-normalize |
 | L2 Normalization | Implement CUDA L2 vector normalization by reducing squared values and dividing each element by the resulting norm. | https://www.tensortonic.com/problems/l2-normalize |
 | Layer Normalization | Implement fused row-wise LayerNorm in CUDA with shared-memory mean and variance reduction, affine scale, and bias. | https://www.tensortonic.com/problems/layer-norm |
