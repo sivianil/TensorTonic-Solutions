@@ -1,13 +1,14 @@
 import numpy as np
 
 def normalize_trasform(x: np.ndarray, mu, var, gamma: np.ndarray, beta: np.ndarray, eps: float) -> np.ndarray:
-    # Normalize the activations to have zero mean and unit variance
-    x_hat = (x - mu) / np.sqrt(var + eps)
+    # Apply the transformation: scale by gamma and shift by beta
+    # Fold into one scale and one shift 
+    # gamma * ((x - mu)/sqrt(var+eps)) + beta equivalent to x * s + t where s = gamma/sqrt(var+eps) and t = beta - mu * s
+    s = gamma / np.sqrt(var + eps)
+    t = beta - mu * s 
+    y = x * s + t 
 
-    # Apply the transformation: scale by gamma and shift by beta\
-    # y = gamma * x_hat + beta 
-
-    return gamma * x_hat + beta
+    return y
     
 def batch_norm_forward(x: list, gamma: list, beta: list, eps: float = 1e-5) -> np.ndarray:
     """
