@@ -106,6 +106,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Xavier Initialization | Scale raw weights into the Xavier uniform range using a bound derived from fan-in and fan-out. | https://www.tensortonic.com/problems/xavier-initialization |
 | Implement z-Score Standardization | Standardize NumPy features to zero mean and unit variance with explicit handling for constant columns. | https://www.tensortonic.com/problems/zscore-standardization |
 | Which Causal Tiles Can Be Skipped |  | https://www.tensortonic.com/projects/flash-attention/flash-causal-tile-map |
+| Count Memory Reads and Writes |  | https://www.tensortonic.com/projects/flash-attention/flash-memory-traffic |
 | Merge Two Partial Attention Results |  | https://www.tensortonic.com/projects/flash-attention/flash-merge-partials |
 | Online Softmax over Chunks |  | https://www.tensortonic.com/projects/flash-attention/flash-online-softmax |
 | Safe Softmax with Masked Rows |  | https://www.tensortonic.com/projects/flash-attention/flash-safe-softmax |
